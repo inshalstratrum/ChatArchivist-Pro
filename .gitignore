@@ -1,0 +1,12 @@
+# Backup and temporary export folders
+xport/
+*.bak
+*.tmp
+*.log
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/

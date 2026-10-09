@@ -1,0 +1,50 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+body { width: 360px; padding: 14px; background: #f8f9fa; color: #202124; }
+.container { background: #fff; border-radius: 10px; padding: 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; }
+
+header { margin-bottom: 10px; }
+header h1 { font-size: 1.15rem; color: #1a73e8; font-weight: 700; }
+.sub-header { font-size: 0.72rem; color: #5f6368; text-transform: uppercase; letter-spacing: 0.5px; }
+
+.status-indicator { display: flex; align-items: center; gap: 8px; margin: 10px 0; font-size: 0.82rem; font-weight: 600; padding: 7px 10px; border-radius: 6px; background: #e8eaed; transition: all 0.3s; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: #9aa0a6; }
+.status-indicator.listening .dot { background: #34a853; box-shadow: 0 0 8px #34a853; animation: pulse 1.5s infinite; }
+@keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
+
+.control-group { margin-bottom: 11px; }
+label { font-size: 0.8rem; font-weight: 600; color: #374151; display: block; margin-bottom: 4px; }
+.flex-row { display: flex; gap: 8px; }
+
+input, select, textarea { width: 100%; padding: 7px 10px; border: 1px solid #d1d5db; border-radius: 5px; font-size: 0.82rem; background: #fff; color: #111827; }
+input:focus, select:focus, textarea:focus { border-color: #1a73e8; outline: none; box-shadow: 0 0 0 2px rgba(26,115,232,0.15); }
+
+.box-encrypt { background: #fff8e1; padding: 8px 10px; border-radius: 6px; border: 1px solid #ffe082; }
+.box-ai { background: #f3e5f5; padding: 8px 10px; border-radius: 6px; border: 1px solid #e1bee7; }
+
+/* Toggle Switch */
+.toggle-switch { display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; font-size: 0.8rem; }
+.toggle-switch input { display: none; }
+.slider { width: 32px; height: 18px; background: #cbd5e1; border-radius: 20px; position: relative; transition: 0.2s; display: inline-block; flex-shrink: 0; }
+.slider:before { content: ""; position: absolute; width: 14px; height: 14px; border-radius: 50%; background: white; top: 2px; left: 2px; transition: 0.2s; }
+.toggle-switch input:checked + .slider { background: #1a73e8; }
+.toggle-switch input:checked + .slider:before { transform: translateX(14px); }
+
+/* Buttons */
+button { width: 100%; padding: 9px; border: none; border-radius: 5px; font-weight: 600; font-size: 0.82rem; cursor: pointer; margin-top: 6px; transition: 0.15s; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.btn-primary { background: #1a73e8; color: white; }
+.btn-primary:hover { background: #1557b0; }
+.btn-update { background: #0f9d58; margin-top: 6px; }
+.btn-update:hover { background: #0b8043; }
+.btn-secondary { background: #f1f3f4; color: #374151; }
+.btn-secondary:hover { background: #e5e7eb; }
+.btn-danger { background: #fee2e2; color: #b91c1c; }
+.btn-danger:hover { background: #fecaca; }
+.btn-small { padding: 6px; font-size: 0.78rem; }
+.btn-tiny { width: auto; padding: 2px 6px; font-size: 0.75rem; background: #e5e7eb; border-radius: 3px; }
+
+.divider { margin: 12px 0 6px 0; border: 0; border-top: 1px solid #e5e7eb; }
+
+/* Decryption Modal Panel */
+.decrypt-panel { margin-top: 10px; padding: 10px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; }
+.panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 0.8rem; }
+.decrypt-panel textarea { font-family: monospace; font-size: 0.75rem; resize: vertical; }

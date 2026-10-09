@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="styles.css">
+  <title>ChatArchivist Pro</title>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>ChatArchivist Pro</h1>
+      <span class="sub-header">Universal AI Transcript Studio</span>
+    </header>
+    
+    <div id="statusUI" class="status-indicator">
+      <div class="dot"></div> <span id="statusText">Offline</span>
+    </div>
+
+    <section class="control-group">
+      <label class="toggle-switch">
+        <input type="checkbox" id="masterToggle">
+        <span class="slider"></span> <strong>Live Recording Active</strong>
+      </label>
+    </section>
+
+    <section class="control-group">
+      <label>Export Tag & Format</label>
+      <div class="flex-row">
+        <input type="text" id="appendName" placeholder="Optional tag (e.g. v2, review)">
+        <select id="formatSelect" style="width: 85px;">
+          <option value="md">.md</option>
+          <option value="txt">.txt</option>
+          <option value="srt">.srt</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="control-group box-encrypt">
+      <label class="toggle-switch">
+        <input type="checkbox" id="encryptToggle">
+        <span class="slider"></span> Password Encrypt File
+      </label>
+      <input type="password" id="encryptPassword" placeholder="Enter Encryption Password" style="margin-top:6px; display:none;">
+    </section>
+
+    <section class="control-group box-ai">
+      <label class="toggle-switch">
+        <input type="checkbox" id="autoSumToggle">
+        <span class="slider"></span> Auto-Summarize via OpenRouter
+      </label>
+      <div id="aiConfigSection" style="display:none; margin-top:6px;">
+        <input type="password" id="orKey" placeholder="OpenRouter API Key (sk-or-...)">
+        <select id="orModelSelect" style="margin-top:6px;">
+          <option value="google/gemini-2.0-flash-exp:free">Gemini 2.0 Flash (Free)</option>
+          <option value="google/gemini-flash-1.5">Gemini 1.5 Flash</option>
+          <option value="openai/gpt-4o-mini">OpenAI GPT-4o Mini</option>
+          <option value="meta-llama/llama-3.3-70b-instruct:free">Llama 3.3 70B (Free)</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="control-group">
+      <button id="saveNow" class="btn-primary">💾 1. New Master Export</button>
+      <button id="updateBtn" class="btn-primary btn-update">📝 2. Update / Append File</button>
+      <input type="file" id="fallbackFileInput" style="display:none;" accept=".txt,.md,.srt">
+      
+      <hr class="divider">
+      
+      <button id="decryptBtn" class="btn-secondary">🔓 Decrypt Transcript</button>
+      <button id="clearBuffer" class="btn-secondary btn-danger">🗑️ Wipe Session Memory</button>
+    </section>
+
+    <!-- Inline Decryption Viewer (Replaces document.write) -->
+    <div id="decryptContainer" class="decrypt-panel" style="display:none;">
+      <div class="panel-header">
+        <strong>Decrypted Transcript:</strong>
+        <button id="closeDecryptBtn" class="btn-tiny">✕</button>
+      </div>
+      <textarea id="decryptResultArea" readonly rows="8"></textarea>
+      <button id="copyDecryptedBtn" class="btn-primary btn-small" style="margin-top:6px;">📋 Copy to Clipboard</button>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
