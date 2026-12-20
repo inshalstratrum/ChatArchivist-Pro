@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "ChatArchivist Pro",
-  "version": "4.1",
-  "description": "High-performance transcript archivist, incremental logger, password encryptor, and AI summarizer for Google AI Studio, Gemini, ChatGPT & Claude.",
+  "version": "5.0",
+  "description": "Complete top-to-bottom transcript archivist, Markdown & attachment exporter, incremental logger, encryptor, and AI summarizer for ChatGPT, Gemini, Google AI Studio & Claude.",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
@@ -18,6 +18,9 @@
     "https://aistudio.google.com/*",
     "https://gemini.google.com/*",
     "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://*.oaiusercontent.com/*",
+    "https://*.oaistatic.com/*",
     "https://claude.ai/*",
     "https://api.openrouter.ai/*"
   ],
@@ -39,6 +42,7 @@
         "https://aistudio.google.com/*",
         "https://gemini.google.com/*",
         "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
         "https://claude.ai/*"
       ],
       "js": ["content.js"],

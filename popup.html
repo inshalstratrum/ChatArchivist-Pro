@@ -9,11 +9,11 @@
   <div class="container">
     <header>
       <h1>ChatArchivist Pro</h1>
-      <span class="sub-header">Universal AI Transcript Studio</span>
+      <span class="sub-header">Universal AI Transcript Studio v5.0</span>
     </header>
     
     <div id="statusUI" class="status-indicator">
-      <div class="dot"></div> <span id="statusText">Offline</span>
+      <div class="dot"></div> <span id="statusText">Ready</span>
     </div>
 
     <section class="control-group">
@@ -33,6 +33,10 @@
           <option value="srt">.srt</option>
         </select>
       </div>
+      <label class="toggle-switch" style="margin-top:8px;">
+        <input type="checkbox" id="includeAttachments" checked>
+        <span class="slider"></span> Download Attached Images & Docs
+      </label>
     </section>
 
     <section class="control-group box-encrypt">
@@ -60,14 +64,14 @@
     </section>
 
     <section class="control-group">
-      <button id="saveNow" class="btn-primary">💾 1. New Master Export</button>
+      <button id="saveNow" class="btn-primary">💾 1. Full Chat Export (Top to Bottom)</button>
       <button id="updateBtn" class="btn-primary btn-update">📝 2. Update / Append File</button>
       <input type="file" id="fallbackFileInput" style="display:none;" accept=".txt,.md,.srt">
       
       <hr class="divider">
       
       <button id="decryptBtn" class="btn-secondary">🔓 Decrypt Transcript</button>
-      <button id="clearBuffer" class="btn-secondary btn-danger">🗑️ Wipe Session Memory</button>
+      <button id="clearBuffer" class="btn-secondary btn-danger">🗑 Wipe Session Memory</button>
     </section>
 
     <!-- Inline Decryption Viewer (Replaces document.write) -->
